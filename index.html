@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nikhil Shinde projects</title>
+<meta name="description" content="Things Nikhil Shinde builds after work, with demos you can try: a Dynamic Island for the Mac notch, air drawing, an expense tracker and a queue simulator.">
+<meta property="og:title" content="Nikhil Shinde’s projects">
+<meta property="og:description" content="Things I build after work, with demos you can try.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nikkkhilshinde.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcf3f'/%3E%3Cpath d='M7 0h18v8a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--k:#17101c;--y:#ffcf3f;--c:#f2553d;--l:#d5c4ff;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:var(--k);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,68px)}h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:60ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(52px,7vw,104px) max(5vw,18px,calc((100vw - 1180px)/2))}
+.two{display:grid;gap:clamp(28px,4vw,64px);align-items:center}
+.copy{display:grid;gap:18px;justify-items:start}
+.small{font-size:14px}
+button,.btn{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:12px;cursor:pointer;background:var(--k);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.dark .btn{background:var(--y);color:var(--k)}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--c);cursor:pointer}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.flip .copy{order:2}.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.desk{position:relative;background:var(--y);min-height:min(860px,100svh);display:flex;flex-direction:column;overflow:hidden}
+.desk>svg{position:absolute;inset:auto 0 0;width:100%;height:46%}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;height:44px;padding:0 max(2vw,14px);font-size:15px;font-weight:500}
+.bar div{display:flex;gap:4px}.bar a{display:flex;align-items:center;padding:0 9px;text-decoration:none}.bar a:hover{text-decoration:underline}.bar b{font-weight:700}
+@media(max-width:1300px){.bar .x{display:none}}
+#isle{position:absolute;z-index:3;top:0;left:50%;translate:-50% 0;width:200px;height:36px;background:#000;color:#fff;border-radius:0 0 12px 12px;transition:width .38s cubic-bezier(.3,1.35,.5,1),height .38s cubic-bezier(.3,1.35,.5,1),border-radius .3s}
+#isle::before,#isle::after{content:"";position:absolute;top:0;width:14px;height:14px;background:radial-gradient(circle at 0 100%,transparent 13.5px,#000 14px)}
+#isle::before{right:100%}#isle::after{left:100%;scale:-1 1}
+#isle.open{width:min(420px,calc(100vw - 44px));height:196px;border-radius:0 0 26px 26px}
+#isle .mini,#isle .full{position:absolute;inset:0;transition:opacity .2s}
+.mini{display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px;font-weight:600;width:100%;min-height:0;height:100%;border-radius:0;background:none;color:#fff}
+.full{padding:40px 18px 14px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden}
+.open .full{opacity:1;visibility:visible}.open .mini{opacity:0;pointer-events:none}
+.row{display:flex;align-items:center;gap:10px}.row>.grow{flex:1;line-height:1.25;font-size:14px}.row small{display:block;font-size:13px;color:#bdb6c4}
+.art{width:42px;height:42px;border-radius:9px;background:linear-gradient(160deg,var(--l) 50%,var(--c) 50%);flex:none}.mini .art{width:22px;height:22px;border-radius:5px}
+.full button{background:none;width:40px;padding:0;min-height:40px}.full button:hover{background:#2c2632}.full svg,.mini svg{fill:currentColor;width:18px;height:18px}
+#seek{height:20px;accent-color:#fff}.time{font-size:13px;color:#bdb6c4;font-variant-numeric:tabular-nums}
+#left{font-size:18px;font-weight:700;color:#ffa24a;font-variant-numeric:tabular-nums}
+.wave{display:flex;gap:2px;align-items:center;height:16px}.wave i{width:3px;height:100%;border-radius:2px;background:#ff8d7b;animation:w .9s ease-in-out infinite alternate}.wave i:nth-child(2){animation-delay:-.5s}.wave i:nth-child(3){animation-delay:-.2s}.wave i:nth-child(4){animation-delay:-.7s}.off i{animation-play-state:paused}
+@keyframes w{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.hello{position:relative;z-index:1;text-align:center;display:grid;justify-items:center;gap:16px;padding:clamp(196px,24vh,230px) 18px 0}
+.hello p{font-size:clamp(17px,1.6vw,20px);max-width:36em}
+</style>
+<header class="desk">
+<svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#ffb13d"/><stop offset="1" stop-color="#ff8f3d"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#fb7a45"/><stop offset="1" stop-color="#ee4f3e"/></linearGradient><linearGradient id="d" x2="0" y2="1"><stop stop-color="#a83a63"/><stop offset="1" stop-color="#6d2a5c"/></linearGradient></defs>
+<circle cx="1090" cy="120" r="78" fill="#fff6d6"/>
+<path fill="url(#a)" d="M0 170C160 90 300 120 470 170S800 80 980 130s300 70 460 0v290H0z"/>
+<path fill="url(#b)" d="M0 260c200-90 380-60 560 0s330-90 520-60 260 60 360 10v210H0z"/>
+<path fill="#d9433b" d="M560 260c180 60 330-90 520-60-160 30-190 130-330 220H610c60-60 40-120-50-160z"/>
+<path fill="url(#d)" d="M0 330c240-80 420 20 640 20s420-130 800-20v90H0z"/>
+<path fill="#17101c" d="M0 392c260-40 520 10 760 6s460-46 680-10v32H0z"/>
+</svg>
+<nav class="bar" aria-label="Main"><div><a href="#top"><b>Nikhil</b></a><a class="x" href="#draw">Finger Draw</a><a class="x" href="#spend">SpendLens</a><a class="x" href="#queue">Queue simulator</a></div><div><a class="x" href="#bench">On the bench</a><a href="https://github.com/nikkkhilshinde">GitHub</a></div></nav>
+<div id="isle" class="open">
+<button class="mini" id="mini" type="button" aria-label="Open the island"><span class="art"></span><span id="mr"></span></button>
+<div class="full">
+<div class="row"><span class="art"></span><div class="grow"><strong>Monsoon Drive</strong><small>Sample song</small></div><button id="play" type="button" aria-label="Pause song"></button></div>
+<div class="row"><span class="time" id="t0">1:04</span><input id="seek" type="range" min="0" max="214" value="64" aria-label="Song position"><span class="time">3:34</span></div>
+<div class="row"><span id="left">25:00</span><small class="grow">Focus</small><button id="focus" type="button" aria-label="Start focus timer"></button><button id="reset" type="button" aria-label="Reset focus timer"></button></div>
+</div></div>
+<div class="hello" id="top"><h1>Nikhil Shinde’s projects</h1><p>I’m a backend engineer in Mumbai. These are things I build after work, and you can try the main ones right here. Start with the notch above.</p></div>
+</header>
+
+<style>
+.dark{background:var(--k);color:#f6f0fa}.dark p,.dark li{color:#cfc6d6}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.feat li{border-top:1px solid #473c50;padding:16px 0}.feat b{display:block;color:#fff;font:600 20px/1.25 Gabarito,sans-serif}
+</style>
+<main>
+<section class="band dark" id="notch"><div class="two">
+<div class="copy"><h2>NotchIsland</h2><p>A Dynamic Island for the MacBook notch. It’s one Swift file with no dependencies, and you build it with one script.</p><a class="btn" href="https://github.com/nikkkhilshinde/NotchIsland">Get it on GitHub</a><p class="small">Beta, for macOS 14 or later. The island at the top of this page is a web version.</p></div>
+<ul class="feat"><li><b>Songs and videos</b>Spotify, Apple Music and YouTube, with cover art and a bar you can drag</li><li><b>Pomodoro</b>Breaks, a daily streak, and music that pauses when you do</li><li><b>Volume and brightness</b>A slim bar beside the notch when either one changes</li><li><b>Mic and camera dots</b>See when any app is using them</li><li><b>Camera mirror</b>A quick look before a call, with nothing recorded</li><li><b>Stays out of the way</b>Idle, all you see is the notch</li></ul>
+</div></section>
+
+<style>
+#draw{background:var(--w)}
+.pad{background:var(--y);border-radius:24px;padding:12px;display:grid;gap:12px}
+#cv{display:block;width:100%;height:clamp(300px,40vw,440px);background:#fff;border-radius:14px;cursor:none;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{background:#fff;color:var(--k)}.tools [aria-pressed=true]{background:var(--k);color:#fff}.tools :last-child{margin-left:auto}
+</style>
+<section class="band" id="draw"><div class="two flip">
+<div class="copy"><h2>Finger Draw</h2><p>Draw in the air in front of your webcam. Pinch your thumb and index finger to draw, and open your palm to rub it out.</p><p>The first version counted raised fingers, and it kept getting them wrong. Measuring the pinch against the size of your hand fixed that, whether you sit near the camera or far from it.</p><p class="small">Built with JavaScript and MediaPipe hand tracking. This demo uses your pointer: press to pinch.</p></div>
+<div class="pad"><canvas id="cv" role="img" aria-label="Drawing pad with a sketch of a cat. Press and drag to draw."></canvas><div class="tools"><button type="button" id="pinch" aria-pressed="true">Pinch to draw</button><button type="button" id="palm" aria-pressed="false">Palm to erase</button><button type="button" id="clear">Clear</button></div></div>
+</div></section>
+
+<style>
+#spend{background:var(--l)}
+.lens{display:grid;gap:14px}
+@media(min-width:600px){.lens{grid-template-columns:1fr 1fr}}
+.lens>div{background:#fff;border-radius:20px;padding:18px}
+.lens label{display:flex;gap:12px;align-items:center;min-height:56px;border-top:1px solid #e9e1fa;cursor:pointer;font-size:15px;line-height:1.3}.lens label:first-of-type{border:0}
+.lens label span{flex:1}.lens small{display:block;font-size:13px;color:#645a70}.lens input{width:20px;height:20px;accent-color:var(--c);flex:none;margin:0}
+.lens>.sum{background:var(--k);color:#fff;display:flex;flex-direction:column;gap:14px}
+#total{font:700 44px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}
+.cat{font-size:15px}.cat div{display:flex;justify-content:space-between}.cat i{display:block;height:12px;border-radius:6px;background:var(--y);margin-top:5px;transition:width .3s;min-width:0}
+</style>
+<section class="band" id="spend"><div class="two">
+<div class="copy"><h2>SpendLens</h2><p>Your bank already emails you about every payment. SpendLens reads those emails and shows where the money went, with nothing to type in.</p><p>I’m working out how people should connect: signing in with Gmail, or forwarding only their bank emails so the app never sees the rest of the inbox.</p><p class="small">In progress. The emails here are made up. Tick one to count it.</p></div>
+<div class="lens"><div><h3>Inbox</h3><div id="mail"></div></div><div class="sum"><h3>This week</h3><div id="total" aria-live="polite"></div><div id="cats" style="display:grid;gap:14px"></div></div></div>
+</div></section>
+
+<style>
+#queue{background:var(--c)}
+.sim{background:var(--k);color:#fff;border-radius:24px;padding:clamp(16px,2.4vw,26px);display:grid;gap:16px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{background:#3a3042}.seg [aria-pressed=true]{background:var(--y);color:var(--k)}
+.tanks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tank{height:190px;border-radius:12px;background:#33293b;position:relative;overflow:hidden}.tank i{position:absolute;inset:auto 0 0;background:var(--l);height:0}.tank.hot i{background:#ff6a50}
+.tanks span{display:block;font-size:14px;margin-top:6px;text-align:center}
+.knobs{display:grid;gap:4px 24px}@media(min-width:560px){.knobs{grid-template-columns:1fr 1fr}}.knobs label{font-size:15px}.knobs b{float:right}
+#say{min-height:3.1em;font-weight:500}
+</style>
+<section class="band" id="queue"><div class="two flip">
+<div class="copy"><h2>Queue simulator</h2><p>This began as a way to watch Kafka consumer lag build up. Then I pointed the same engine at a dairy farm. Sheds became partitions, workers became consumers, and an overflowing tank meant spoiled milk.</p><p>The farm version grew into a full profit and loss simulator. Switch between the two here.</p></div>
+<div class="sim"><div class="seg"><button type="button" id="k1" aria-pressed="true">Kafka</button><button type="button" id="k2" aria-pressed="false">Dairy farm</button></div>
+<div class="tanks" id="tanks"></div><p id="say"></p>
+<div class="knobs"><div><label for="rate"><span id="rl"></span> <b id="rv"></b></label><input id="rate" type="range" min="100" max="600" step="20" value="340"></div><div><label for="cons"><span id="cl"></span> <b id="cv2"></b></label><input id="cons" type="range" min="1" max="6" value="3"></div></div></div>
+</div></section>
+
+<style>
+#bench{background:var(--y)}
+.list{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0}.list li{display:grid;gap:4px 40px;padding:22px 0;border-top:2px solid var(--k)}
+@media(min-width:760px){.list li{grid-template-columns:5fr 7fr;align-items:baseline}}.list h3{font-size:26px}
+</style>
+<section class="band" id="bench"><h2>On the bench</h2>
+<ul class="list"><li><h3>Hand gesture music</h3><p>I move one hand when I sing. The idea is to let a webcam turn that into sound, with hand height setting the pitch.</p></li><li><h3>Things to 3D print</h3><p>CAD models of a folding 3D printer, a CoreXY printer and a bird feeder that hangs on a window grill.</p></li><li><h3>JuniorAI</h3><p>A bigger one, with its own team: an EdTech product for schools that I co-founded.</p></li></ul></section>
+</main>
+
+<footer class="band dark" style="padding-block:44px"><div style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between"><h3>Nikhil Shinde, Mumbai</h3><div style="display:flex;gap:24px"><a href="https://github.com/nikkkhilshinde">GitHub</a><a href="https://linkedin.com/in/nikkkhilshinde">LinkedIn</a></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,PL=svg('M7 4l13 8-13 8z'),PA=svg('M6 4h4v16H6zM14 4h4v16h-4z'),RE=svg('M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z');
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+// island
+let playing=true,pos=64,left=1500,run=false,last=Date.now();
+const isle=$('isle');$('reset').innerHTML=RE;
+function mini(){$('mr').innerHTML=run||left<1500?`<span style="color:#ffa24a">${clock(left)}</span>`:`<span class="wave ${playing?'':'off'}"><i></i><i></i><i></i><i></i></span>`}
+function isl(){$('play').innerHTML=playing?PA:PL;$('play').ariaLabel=playing?'Pause song':'Play song';$('focus').innerHTML=run?PA:PL;$('focus').ariaLabel=run?'Pause focus timer':'Start focus timer';$('left').textContent=clock(left);mini()}
+$('play').onclick=()=>{playing=!playing;isl()};
+$('focus').onclick=()=>{run=!run;isl()};
+$('reset').onclick=()=>{run=false;left=1500;isl()};
+$('seek').oninput=e=>{pos=+e.target.value;$('t0').textContent=clock(pos)};
+const open=o=>isle.classList.toggle('open',o);
+isle.addEventListener('pointerenter',()=>open(true));
+isle.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!e.buttons)open(false)});
+$('mini').onclick=()=>{open(true);$('play').focus({preventScroll:true})};
+document.addEventListener('pointerdown',e=>{if(!isle.contains(e.target))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+setInterval(()=>{const n=Date.now(),d=(n-last)/1000;last=n;if(playing){pos=(pos+d)%214;$('seek').value=pos;$('t0').textContent=clock(pos)}if(run){left=Math.max(0,left-d);if(!left){run=false;left=1500;isl()}$('left').textContent=clock(left);mini()}},500);
+isl();
+// finger draw: ink is stored in 0..1 units so it survives a resize
+const cv=$('cv'),ink=document.createElement('canvas');let g,q,W,H,mode='draw',down=false,hand=null,strokes=[];
+const arc=(cx,cy,r,a,b,n=30)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return[cx+Math.cos(t)*r,cy+Math.sin(t)*r]});
+// the cat is drawn in units of the pad's height, centred on x=0
+const cat=[arc(0,.54,.27,-1.05,Math.PI+1.05),[[.135,.307],[.23,.14],[.262,.47]],[[-.135,.307],[-.23,.14],[-.262,.47]],[[-.135,.307],[-.05,.285],[.05,.285],[.135,.307]],arc(-.1,.5,.022,0,6.3,12),arc(.1,.5,.022,0,6.3,12),[[-.025,.585],[.025,.585],[0,.615],[-.025,.585]],arc(-.045,.615,.045,0,2.6,12),arc(.045,.615,.045,.54,3.14,12),[[.17,.58],[.4,.54]],[[.17,.62],[.4,.65]],[[-.17,.58],[-.4,.54]],[[-.17,.62],[-.4,.65]]];
+const line=(p,er)=>{q.globalCompositeOperation=er?'destination-out':'source-over';q.strokeStyle='#f2553d';q.lineWidth=er?56:7;q.lineCap=q.lineJoin='round';q.beginPath();p.forEach(([a,b],i)=>i?q.lineTo(a*W,b*H):q.moveTo(a*W,b*H));if(p.length===1)q.lineTo(p[0][0]*W+.1,p[0][1]*H);q.stroke()};
+function show(){g.clearRect(0,0,W,H);g.drawImage(ink,0,0,W,H);const[x,y]=hand||[W*.86,H*.22];g.lineWidth=3;g.strokeStyle='#17101c';
+if(mode==='erase'){g.beginPath();g.arc(x,y,28,0,7);g.stroke();return}
+const s=down?4:15;g.beginPath();g.moveTo(x-s,y+s);g.lineTo(x+s,y-s);g.stroke();for(const[a,b,c]of[[x-s,y+s,'#17101c'],[x+s,y-s,'#8f6df0']]){g.fillStyle=c;g.beginPath();g.arc(a,b,8,0,7);g.fill()}}
+function fit(){const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;for(const c of[cv,ink]){c.width=W*r;c.height=H*r}g=cv.getContext('2d');q=ink.getContext('2d');g.setTransform(r,0,0,r,0,0);q.setTransform(r,0,0,r,0,0);if(cat)for(const p of clean?[]:cat)line(p.map(([a,b])=>[.5+a*H/W,b]));strokes.forEach(s=>line(s.p,s.e));show()}
+let clean=false;
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);down=true;hand=at(e);strokes.push({e:mode==='erase',p:[[hand[0]/W,hand[1]/H]]});line(strokes.at(-1).p,mode==='erase');show()});
+cv.addEventListener('pointermove',e=>{hand=at(e);if(down){const s=strokes.at(-1);s.p.push([hand[0]/W,hand[1]/H]);line(s.p.slice(-2),s.e)}show()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{down=false;show()});
+const setMode=m=>{mode=m;$('pinch').ariaPressed=m==='draw';$('palm').ariaPressed=m==='erase';show()};
+$('pinch').onclick=()=>setMode('draw');$('palm').onclick=()=>setMode('erase');$('clear').onclick=()=>{strokes=[];clean=true;fit()};
+const ro=new ResizeObserver(fit);ro.observe(cv);
+// spendlens
+const mails=[['Fresh Basket',1240,'Groceries',1],['City Metro recharge',500,'Travel',1],['Dosa Corner',380,'Eating out',1],['Harbour Cabs',620,'Travel',1],['Daily Dairy',460,'Groceries',0],['Sea View Cafe',890,'Eating out',0]],inr=n=>'₹'+n.toLocaleString('en-IN');
+$('mail').innerHTML=mails.map(([n,a,,on],i)=>`<label for="m${i}"><input type="checkbox" id="m${i}" ${on?'checked':''}><span>${n}<small>Your card was charged</small></span>${inr(a)}</label>`).join('');
+function sum(){const on=mails.filter((_,i)=>$('m'+i).checked),t=on.reduce((s,m)=>s+m[1],0);$('total').textContent=inr(t);$('cats').innerHTML=['Groceries','Travel','Eating out'].map(c=>{const v=on.filter(m=>m[2]===c).reduce((s,m)=>s+m[1],0);return`<div class="cat"><div><span>${c}</span><span>${inr(v)}</span></div><i style="width:${v/1700*100}%"></i></div>`}).join('')}
+$('mail').onchange=sum;sum();
+// queue simulator: each lane is served by at most one consumer, so extras sit idle
+const words={kafka:['Partition','Messages a second','Consumers','consumer','Messages','dropped'],farm:['Shed','Litres an hour','Workers','worker','Milk','spoiled']};
+let kind='kafka',lag=[420,300,180,240],lost=0;const skew=[1.3,1.05,.9,.75],CAP=1000;
+function labels(){const w=words[kind];$('tanks').innerHTML=lag.map((_,i)=>`<div><div class="tank"><i></i></div><span>${w[0]} ${i+1}</span></div>`).join('');$('rl').textContent=w[1];$('cl').textContent=w[2];$('k1').ariaPressed=kind==='kafka';$('k2').ariaPressed=kind==='farm';step(0)}
+function step(dt){const r=+$('rate').value,c=+$('cons').value,w=words[kind],each=Math.min(c,4)*130/4;$('rv').textContent=r;$('cv2').textContent=c;
+lag=lag.map((v,i)=>{const n=v+(r/4*skew[i]-each)*dt*2;if(n>CAP)lost+=n-CAP;return Math.max(0,Math.min(CAP,n))});
+document.querySelectorAll('.tank').forEach((e,i)=>{e.firstChild.style.height=lag[i]/CAP*100+'%';e.classList.toggle('hot',lag[i]>800)});
+const over=skew.filter(s=>r/4*s>each).length,full=lag.some(v=>v>=CAP);
+$('say').textContent=full?`Overflowing: ${Math.round(lost).toLocaleString('en-IN')} ${kind==='kafka'?'messages':'litres'} ${w[5]} so far.`:over?`${over} of 4 ${w[0].toLowerCase()}s ${over===1?'is':'are'} falling behind. ${c<4?`Add a ${w[3]}.`:`More ${w[3]}s won’t help, as each ${w[0].toLowerCase()} takes only one.`}`:c>4?`Keeping up. But with only 4 ${w[0].toLowerCase()}s, ${c-4===1?`1 ${w[3]} has`:`${c-4} ${w[3]}s have`} nothing to do.`:'Keeping up. The backlog is draining.'}
+$('k1').onclick=()=>{kind='kafka';lost=0;labels()};$('k2').onclick=()=>{kind='farm';lost=0;labels()};
+for(const i of['rate','cons'])$(i).oninput=()=>{lost=0;step(still?2:0)};
+labels();let seen=false;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe($('tanks'));
+if(!still)setInterval(()=>{if(seen)step(.1)},100);
+}
+</script>
+</body>
+</html>
